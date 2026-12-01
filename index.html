@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>公司财务 · 期末复习 | 浙大MBA</title>
+<style>
+  :root{
+    --zju:#00427A; --zju-dark:#003B71; --zju-mid:#0B5FA5;
+    --bg:#EAF2F8; --card:#ffffff; --line:#C9DCEC;
+    --ink:#1F2A36; --muted:#5A6B7C; --soft:#F2F7FB;
+    --warn-bg:#FFF4D6; --warn-ink:#7A5200;
+    --ok:#1E7D46; --radius:12px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    font-size:16px; line-height:1.75;
+  }
+  a{color:var(--zju-mid);}
+  /* ===== 顶栏 ===== */
+  header{
+    background:linear-gradient(135deg,var(--zju-dark) 0%,var(--zju) 60%,#0B5FA5 100%);
+    color:#fff; padding:34px 16px 26px; text-align:center;
+  }
+  header h1{margin:0; font-size:1.9rem; letter-spacing:.06em; line-height:1.4;}
+  header .sub{margin:8px 0 0; font-size:1.02rem; opacity:.92;}
+  header .meta{
+    margin:18px auto 0; max-width:640px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center;
+  }
+  header .meta span{
+    background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.35);
+    border-radius:999px; padding:3px 12px; font-size:.85rem;
+  }
+  /* ===== 锚点导航 ===== */
+  nav{
+    position:sticky; top:0; z-index:50; background:var(--zju-dark);
+    box-shadow:0 2px 8px rgba(0,40,80,.25);
+  }
+  nav .nav-inner{
+    max-width:960px; margin:0 auto; display:flex; gap:2px;
+    overflow-x:auto; padding:0 8px; scrollbar-width:none;
+  }
+  nav .nav-inner::-webkit-scrollbar{display:none;}
+  nav a{
+    color:#DCE9F5; text-decoration:none; white-space:nowrap;
+    padding:11px 13px; font-size:.93rem; border-bottom:3px solid transparent;
+  }
+  nav a:hover{color:#fff; background:rgba(255,255,255,.08);}
+  nav a:focus{outline:2px solid #fff; outline-offset:-2px;}
+  /* ===== 内容区 ===== */
+  .wrap{max-width:960px; margin:0 auto; padding:20px 16px 40px;}
+  section{
+    scroll-margin-top:64px; background:var(--card);
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px 22px 26px; margin-bottom:24px;
+    box-shadow:0 1px 4px rgba(0,50,100,.06);
+  }
+  section > h2{
+    margin:0 0 6px; font-size:1.35rem; color:var(--zju-dark);
+    border-left:5px solid var(--zju); padding-left:12px; line-height:1.4;
+  }
+  section > h2 .no{
+    display:inline-block; background:var(--zju); color:#fff;
+    border-radius:6px; font-size:.85rem; padding:1px 8px; margin-right:8px; vertical-align:2px;
+  }
+  section .lede{color:var(--muted); margin:0 0 16px; font-size:.95rem;}
+  h3{color:var(--zju); font-size:1.08rem; margin:22px 0 8px;}
+  h3:first-of-type{margin-top:6px;}
+  h4{font-size:1rem; margin:16px 0 6px; color:var(--zju-dark);}
+  p{margin:8px 0;}
+  ul,ol{margin:8px 0; padding-left:22px;}
+  li{margin:5px 0;}
+  li::marker{color:var(--zju);}
+  strong{color:var(--zju-dark);}
+  .stage{
+    border:1px solid var(--line); border-left:4px solid var(--zju);
+    border-radius:8px; padding:12px 14px; margin:12px 0; background:var(--soft);
+  }
+  .stage h3{margin:0 0 4px;}
+  .stage .when{font-size:.85rem; color:var(--muted);}
+  /* ===== 公式卡 ===== */
+  .formula{
+    background:var(--soft); border:1px solid var(--line); border-left:4px solid var(--zju);
+    border-radius:8px; padding:14px 16px; margin:14px 0;
+  }
+  .formula .f{
+    font-size:1.12rem; text-align:center; color:var(--zju-dark);
+    font-weight:700; margin:4px 0 10px; line-height:1.9; overflow-x:auto; white-space:nowrap;
+  }
+  .formula .f small{font-weight:400; font-size:.85rem; color:var(--muted);}
+  .formula dl{margin:0; font-size:.93rem;}
+  .formula dt{font-weight:700; color:var(--zju-dark);}
+  .formula dd{margin:2px 0 8px 0;}
+  .formula .note{font-size:.9rem; color:var(--muted); margin:6px 0 0;}
+  .formula .verdict{font-size:.95rem; margin:6px 0 0;}
+  .formula .verdict b{color:var(--ok);}
+  /* ===== 表格 ===== */
+  .table-wrap{overflow-x:auto; margin:12px 0; border:1px solid var(--line); border-radius:8px;}
+  table{border-collapse:collapse; width:100%; min-width:560px; font-size:.93rem;}
+  th{background:var(--zju); color:#fff; padding:9px 10px; text-align:left; font-weight:600;}
+  td{padding:8px 10px; border-top:1px solid var(--line);}
+  tr:nth-child(even) td{background:var(--soft);}
+  td.num, th.num{text-align:right;}
+  /* ===== 标签与提示 ===== */
+  .tag{
+    display:inline-block; font-size:.78rem; border-radius:4px; padding:1px 7px;
+    margin-right:6px; vertical-align:1px; font-weight:600;
+  }
+  .tag-exam{background:#FFE3E3; color:#9B1C1C;}
+  .tag-key{background:#DCEAFB; color:var(--zju-dark);}
+  .tag-assume{background:var(--warn-bg); color:var(--warn-ink);}
+  .tag-real{background:#DDF2E3; color:var(--ok);}
+  .callout{
+    border-radius:8px; padding:12px 14px; margin:14px 0; font-size:.93rem;
+  }
+  .callout.warn{background:var(--warn-bg); color:var(--warn-ink); border:1px solid #E8C97A;}
+  .callout.info{background:#E7F0F8; color:var(--zju-dark); border:1px solid var(--line);}
+  .callout b{color:inherit;}
+  /* ===== 计算题 ===== */
+  .prob{border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:16px 0;}
+  .prob h3{margin-top:0;}
+  .prob .step{margin:10px 0;}
+  .prob .step b{color:var(--zju);}
+  .prob .calc{
+    background:var(--soft); border-radius:6px; padding:10px 12px;
+    font-size:1rem; overflow-x:auto; white-space:nowrap; margin:8px 0;
+  }
+  .prob .answer{
+    background:#EAF7EE; border-left:4px solid var(--ok); border-radius:6px;
+    padding:10px 12px; margin:10px 0;
+  }
+  .prob .pitfall{font-size:.93rem; color:var(--muted); margin:8px 0 0;}
+  /* ===== 选择题 ===== */
+  details{
+    border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0;
+    background:#fff;
+  }
+  details summary{cursor:pointer; font-weight:600; color:var(--zju-dark); line-height:1.6;}
+  details summary::marker{color:var(--zju);}
+  details .ans{margin-top:10px; padding-top:10px; border-top:1px dashed var(--line);}
+  details .ans b{color:var(--ok);}
+  details .ans .why{color:var(--muted); font-size:.93rem;}
+  .qa{border:1px solid var(--line); border-radius:8px; padding:14px 16px; margin:12px 0; background:var(--soft);}
+  .qa h4{margin-top:0;}
+  /* ===== 速记 ===== */
+  .cheat{list-style:none; padding-left:0; counter-reset:cheat;}
+  .cheat li{
+    counter-increment:cheat; padding:10px 12px 10px 46px; position:relative;
+    border-bottom:1px solid var(--line); margin:0;
+  }
+  .cheat li::before{
+    content:counter(cheat); position:absolute; left:8px; top:10px;
+    width:26px; height:26px; line-height:26px; text-align:center;
+    background:var(--zju); color:#fff; border-radius:50%; font-size:.9rem; font-weight:700;
+  }
+  .cheat li b{color:var(--zju-dark);}
+  /* ===== 页脚 ===== */
+  footer{
+    background:var(--zju-dark); color:#C9DCEC; text-align:center;
+    padding:22px 16px; font-size:.9rem; line-height:1.8;
+  }
+  footer b{color:#fff;}
+  /* ===== 手机适配 ===== */
+  @media (max-width:640px){
+    body{font-size:15px;}
+    header{padding:26px 14px 20px;}
+    header h1{font-size:1.5rem;}
+    header .sub{font-size:.95rem;}
+    section{padding:18px 14px 20px;}
+    section > h2{font-size:1.2rem;}
+    .formula .f{font-size:1rem; white-space:normal;}
+    .prob .calc{white-space:normal;}
+    nav a{padding:10px 10px; font-size:.88rem;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>公司财务 · 期末复习</h1>
+  <p class="sub">浙大MBA · 陈俊老师</p>
+  <div class="meta">
+    <span>期末考试：2026年12月5日</span>
+    <span>资料：8 份课堂听记 + 小组报告《比亚迪 vs 长安汽车财务分析报告》</span>
+    <span>数据口径：FY2021—FY2025（Wind / 两家公司年报）</span>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#s1">一 · 课堂重点</a>
+    <a href="#s2">二 · 公式大全</a>
+    <a href="#s3">三 · 计算题详解</a>
+    <a href="#s4">四 · 案例分析</a>
+    <a href="#s5">五 · 模拟试题</a>
+    <a href="#s6">六 · 考前速记</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ================= 1 课堂重点 ================= -->
+<section id="s1">
+  <h2><span class="no">一</span>课堂重点</h2>
+  <p class="lede">整门课一条主线：<strong>思维 → 读表 → 分析 → 价值判断 → 融资决策 → 分配</strong>。下面按六次课提炼每部分的要点。</p>
+
+  <div class="stage">
+    <h3>1. 思维：六大财务思维与资金链闭环 <span class="when">09-26</span></h3>
+    <ul>
+      <li><strong>六大财务思维：产权、效率、价值、底线、控制、闭环。</strong>产权思维核心是“有产才有权”：资产＝负债＋所有者权益，没有资产就没有权利。</li>
+      <li><strong>效率思维：</strong>财务上只有两个量——存量（资产）与流量（收入、利润）。效率＝既定资产创造更多收入，核心指标是资产周转率＝收入÷资产。</li>
+      <li><strong>价值思维：</strong>市盈率的本质是“利润的价格”；利润与现金可以互换——用现金换市场（赊销、补贴抢份额），再用市场换未来利润。</li>
+      <li><strong>真正的成本是资本成本：</strong>料工费只是资金形态转化，真正的成本来自时间——“时间就是金钱”。资金占用越久，利息与投资者回报代价越大。</li>
+      <li><strong>成长是风险：</strong>成长要投资产、要融资、要付成本，收入不及预期则债务致命。几乎所有财务风险都源于对成长的渴望。</li>
+      <li><strong>资金链闭环（全课总图）：资本 → 资产 → 收入 → 利润 → 现金 → 资本。</strong>利润变现金是“惊险的一跳”——利润可能是应收账款这种纸面富贵，现金才是真金白银；企业倒闭多因没现金付工资与刚性支出，而非没利润。</li>
+      <li><strong>财务管理总原则：钱进来越快越大越好，流出去越慢越少越好。</strong></li>
+    </ul>
+  </div>
+
+  <div class="stage">
+    <h3>2. 读表：金融市场与财报结构 <span class="when">09-27</span></h3>
+    <ul>
+      <li><strong>金融市场为何存在：</strong>连接出借人与借款人，机构皆为中介；核心问题是<strong>信息不对称</strong>导致的“柠檬市场”（劣币驱逐良币），靠强制披露、审计、律师、评级来缓解。</li>
+      <li><strong>资产负债表三看：</strong>看结构（流动与非流动、负债性质）、看质量（资产是否真值钱、能否变现）、看周转（转得快不快）；战略分保守、中庸、扩张。</li>
+      <li><strong>轻资产 vs 重资产无优劣，关键是与商业模式是否匹配</strong>（阿里平台 vs 京东物流）。</li>
+      <li><strong>利润表分层读：</strong>收入 → 营业利润 → 利润总额 → 净利润，读表要看每一层的变化来自哪里。</li>
+      <li>先问数字可不可信，再谈分析（本福特定律：自然数据首位数字分布不均，偏离者往往有人工操纵痕迹）。</li>
+    </ul>
+  </div>
+
+  <div class="stage">
+    <h3>3. 分析：比较分析、杜邦与商业模式评价 <span class="when">10-11 上午</span></h3>
+    <ul>
+      <li><strong>比较分析三维度：</strong>纵向比自己、横向比同行、结构分析（即杜邦分解）。</li>
+      <li><strong>杜邦五因子：</strong>ROE＝税负 × 利息负担 × EBIT利润率 × 资产周转率 × 权益乘数。拆开才知道 ROE 高是经营好、周转快，还是单纯杠杆高。</li>
+      <li><strong>商业模式评价五维度：创值、创利、创现、风控、成长。</strong></li>
+      <li><strong>收益与风险一体两面：</strong>风险＝结果的不确定性，要超额收益须付风险溢价（听记例：无风险约 5%，高风险项目再加约 5%）。</li>
+    </ul>
+  </div>
+
+  <div class="stage">
+    <h3>4. 价值判断：EVA、杠杆、可持续增长、营运资本 <span class="when">10-11 下午 · 考试重点最集中</span></h3>
+    <ul>
+      <li><strong>EVA：</strong>会计利润为正不等于创造价值，扣掉全部资本（含股权）的机会成本后有剩余才是真创造。<strong>判据：ROIC＞WACC 才创造价值</strong>，反之毁灭价值。</li>
+      <li><strong>杠杆三兄弟：</strong>经营杠杆（固定成本放大销售波动对利润的影响）、财务杠杆（固定利息放大 EBIT 波动对净利润的影响）、总杠杆（两者相乘）。控经营风险要控固定成本，控财务风险要控财务费用。</li>
+      <li><strong>可持续增长率＝ROE × 留存收益率</strong>（假设：经营效率、财务政策、股利政策不变，不增发新股）。增速远超可持续增长率的企业，先问钱从哪里来。</li>
+      <li><strong>营运资本与现金周期：</strong>经营周期＝存货周转天数＋应收账款周转天数；现金周期＝经营周期－应付账款周转天数；WCR＝应收账款＋存货－应付账款。占用供应商资金且不伤商业信用，是无息的商业性融资。</li>
+      <li><strong>财务战略矩阵（四象限）：</strong>按“是否创造价值（EVA 正负）”×“现金余缺”分四象限，不同象限对应分红、回购、投资、融资、收缩等不同战略。</li>
+      <li><strong>房地产“三道红线”：</strong>按剔除预收款后的资产负债率、净负债率、现金短债比分档，约束有息负债增速。听记提到触发两条档增速上限 5%、三条全触发不得新增；触发一条档的上限数字转写缺失，以老师课堂口径为准。</li>
+    </ul>
+  </div>
+
+  <div class="stage">
+    <h3>5. 融资决策：资本结构、MM 理论与融资工具 <span class="when">11-08</span></h3>
+    <ul>
+      <li><strong>先问要不要借：</strong>没有迫切融资需求、本身很赚钱时可以不借；市场允许的增速与自身资本积累相适应时，不需要外部融资。</li>
+      <li><strong>基本金融工具只有两种：股票与债券</strong>，其余皆为组合变形。资本结构本质是债务政策问题——债务必须还，带强制性。</li>
+      <li><strong>MM 理论三层次：</strong>无税 MM 无关论（完美市场中资本结构不影响价值）；有税 MM：V<sub>L</sub>＝V<sub>U</sub>＋T<sub>c</sub>·D（利息税前扣除形成税盾）；修正 MM（权衡理论）：税盾收益 vs 破产成本与代理成本，过了平衡点负债越多价值越低。</li>
+      <li><strong>最优资本结构（WACC 倒 U 型）：</strong>负债初期低成本债务拉低 WACC、价值上升；过拐点后破产与代理成本上升，WACC 回升、价值下降。听记模拟：债务比约 40%—60%（“四六比”）时 WACC 最小、价值最大。</li>
+      <li><strong>加杠杆的标准：只有资产收益率大于债务成本时，加负债才有意义；</strong>有债时 ROE 波动大于 ROA 波动。</li>
+      <li><strong>融资工具：</strong>直接融资（股票、债券、短期融资券、可转债、优先股、租赁、资产证券化 ABS、SPV）与间接融资（银行贷款、信托、委托贷款、影子银行、商业信用）。可转换可赎回优先股列为负债还是权益，直接决定报表是巨亏还是盈利（小米案例）。</li>
+      <li><strong>表外融资四手法：</strong>经营租赁、子公司代母公司融资、应收票据贴现、资产证券化。</li>
+      <li><strong>融资缺口＝经营现金流－资本支出－营运资本增加－股利与利息支付。</strong></li>
+      <li><strong>财务困境四表现：</strong>丧失流动性、资不抵债、债务拖欠、无法融资。<strong>Altman Z-score：</strong>Z＜1.2 易违约，＞2.9 违约可能性极小，中间为灰色地带。</li>
+    </ul>
+  </div>
+
+  <div class="stage">
+    <h3>6. 分配：股利理论与股利政策 <span class="when">11-21</span></h3>
+    <ul>
+      <li><strong>股利理论：</strong>手中鸟（偏好拿到手的现金股利）；MM 无关论（完美市场中股利政策不影响价值）；税差理论（股利与资本利得税负不同）；客户效应（不同投资者偏好不同）；<strong>代理理论（应用最广——分红约束管理层自由现金流，减少代理成本）</strong>。</li>
+      <li><strong>股利政策五种：</strong>剩余股利、稳定增长股利、固定股利支付率、低正常股利加额外股利、股票回购。</li>
+      <li><strong>股票股利是“利转本”，不付真金白银；现金股利付真金白银。</strong>所有者权益即“本利和”，须分清本与利（资本保全）。</li>
+      <li><strong>股利决策框架：能付多少看现金；付少了看代理问题；付多了看投资机会。</strong></li>
+      <li>三项活动 recap：营运压缩周转周期、融资降低 WACC、<strong>投资是唯一创造价值的活动</strong>；金融活动本身不创造价值，但融通资本、集中资本、分担风险，不可或缺。</li>
+    </ul>
+  </div>
+
+  <div class="callout warn"><b>注意：</b>期末考试的形式与题型，听记中未见明确说法，以老师通知为准。本页所有数字均来自课堂听记与小组报告，无法确认的已注明，不做编造。</div>
+</section>
+
+<!-- ================= 2 公式大全 ================= -->
+<section id="s2">
+  <h2><span class="no">二</span>公式大全</h2>
+  <p class="lede">符号含义都已注明。Z-score 的五个变量权重、EVA 测算案例的具体算式，听记中未见明确数字，本页不列，<strong>以老师课堂口径为准</strong>。</p>
+
+  <h3>杜邦分析</h3>
+  <div class="formula">
+    <div class="f">ROE ＝ 税负 × 利息负担 × EBIT利润率 × 资产周转率 × 权益乘数</div>
+    <dl>
+      <dt>符号含义</dt>
+      <dd>税负＝净利 ÷ 税前利润；利息负担＝税前利润 ÷ EBIT；EBIT利润率＝EBIT ÷ 收入；资产周转率＝收入 ÷ 总资产；权益乘数＝总资产 ÷ 股东权益。</dd>
+    </dl>
+    <p class="note">三因子简式：ROE＝归母净利率 × 总资产周转率 × 权益乘数。权益乘数也可由资产负债率换算：权益乘数＝1 ÷（1－资产负债率）。</p>
+    <p class="verdict">要点：拆开才知道 ROE 高是经营好、周转快，还是单纯杠杆高。</p>
+  </div>
+
+  <h3>EVA 与价值创造</h3>
+  <div class="formula">
+    <div class="f">EVA ＝ NOPAT － 投入资本 × WACC ＝（ROIC － WACC）× 投入资本</div>
+    <dl>
+      <dt>符号含义</dt>
+      <dd>NOPAT＝税后营业净利润；ROIC＝投入资本回报率；WACC＝加权平均资本成本；投入资本＝股东权益＋有息负债等长期资本。</dd>
+    </dl>
+    <p class="verdict">判据：<b>ROIC＞WACC 才创造价值</b>，反之毁灭价值。会计利润为正不等于创造价值。</p>
+  </div>
+
+  <h3>可持续增长率</h3>
+  <div class="formula">
+    <div class="f">可持续增长率 ＝ ROE × 留存收益率</div>
+    <dl>
+      <dt>符号含义</dt>
+      <dd>留存收益率＝1－股利支付率，即净利润中留存下来用于再投资的比例。</dd>
+    </dl>
+    <p class="note">适用假设：经营效率、财务政策、股利政策不变，不增发新股。课堂例：ROE 20% 时，不借钱、不发新股理论上也能增长约 20%。</p>
+    <p class="verdict">要点：市场要求 30% 而可持续仅 20%，差额就是资金缺口，须外部融资补。</p>
+  </div>
+
+  <h3>杠杆三兄弟</h3>
+  <div class="formula">
+    <div class="f">经营杠杆系数 ＝ EBIT变动率 ÷ 销售额变动率<br>财务杠杆系数 ＝ 净利润变动率 ÷ EBIT变动率<br>总杠杆系数 ＝ 经营杠杆系数 × 财务杠杆系数</div>
+    <dl>
+      <dt>含义</dt>
+      <dd>经营杠杆：固定成本放大销售波动对利润的影响；财务杠杆：固定利息放大 EBIT 波动对净利润的影响；总杠杆：两者相乘。</dd>
+    </dl>
+    <p class="note">课堂例：销售额增 10%，EBIT 增 40%，经营杠杆约 4 倍。系数口径以老师课堂为准。</p>
+    <p class="verdict">风控要点：控经营风险要控固定成本，控财务风险要控财务费用；固定资产投入多、经营杠杆已高的企业，借债须更谨慎。</p>
+  </div>
+
+  <h3>营运资本、经营周期与现金周期</h3>
+  <div class="formula">
+    <div class="f">经营周期 ＝ 存货周转天数 ＋ 应收账款周转天数<br>现金周期 ＝ 经营周期 － 应付账款周转天数<br>WCR ＝ 应收账款 ＋ 存货 － 应付账款</div>
+    <dl>
+      <dt>符号含义</dt>
+      <dd>WCR＝营运资本需求；周转天数＝365 ÷ 对应周转率。</dd>
+    </dl>
+    <p class="note">课堂例：沃尔玛营收 5,727 亿元，测算 WCR 约 155（听记未写明单位）。占用供应商资金且不伤商业信用，是无息的商业性融资。</p>
+  </div>
+
+  <h3>MM 理论与公司价值</h3>
+  <div class="formula">
+    <div class="f">有税 MM：V<sub>L</sub> ＝ V<sub>U</sub> ＋ T<sub>c</sub>·D<br>公司价值（永续）：V ＝ EBIT ×（1－t）÷ WACC</div>
+    <dl>
+      <dt>符号含义</dt>
+      <dd>V<sub>L</sub>＝有负债企业价值；V<sub>U</sub>＝无负债企业价值；T<sub>c</sub>＝企业所得税率；D＝负债；t＝税率；EBIT＝息税前利润。</dd>
+    </dl>
+    <p class="note">三层次：无税 MM 无关论（完美市场中资本结构不影响价值）；有税 MM（利息税前扣除形成税盾）；修正 MM（权衡理论）：税盾收益 vs 破产成本与代理成本，过了平衡点负债越多价值越低。</p>
+    <p class="verdict">要点：WACC 最小处价值最大；公司价值公式与市盈率 P/E 是同一枚硬币两面（5% 收益率的债券，市盈率即 20 倍）。</p>
+  </div>
+
+  <h3>WACC 与最优资本结构</h3>
+  <div class="formula">
+    <div class="f">WACC ＝ 权益占比 × 股权成本 ＋ 负债占比 × 债务成本（税后）</div>
+    <dl>
+      <dt>含义</dt>
+      <dd>负债初期低成本债务拉低 WACC、价值上升；过拐点后破产与代理成本上升，WACC 回升、价值下降，呈倒 U 型。</dd>
+    </dl>
+    <p class="note">听记模拟：全权益时 WACC 13%，引入债务后 WACC 先降至 11.44%、11.85%，再升至 12.46%、13.2%；债务比约 40%—60%（“四六比”）时 WACC 最小、价值最大。理论仅供参考，现实无放之四海的最优负债率。</p>
+    <p class="verdict">加杠杆条件：<b>只有资产收益率大于债务成本时，加负债才有意义</b>；有债时 ROE 波动大于 ROA 波动。</p>
+  </div>
+
+  <h3>Altman Z-score（1968）</h3>
+  <div class="formula">
+    <div class="f">Z 由 5 个变量构成：营运资本÷总资产、留存收益÷总资产、EBIT÷总资产、<br>股东权益市值÷总负债、销售额÷总资产</div>
+    <dl>
+      <dt>阈值（听记标准）</dt>
+      <dd>Z＜1.2 易违约；Z＞2.9 违约可能性极小；中间为灰色地带。</dd>
+    </dl>
+    <p class="note">五个变量的权重系数听记中未见明确数字，不列；小组报告中未见比亚迪与长安的 Z-score 测算，本页不编造两家公司的 Z 值。</p>
+  </div>
+
+  <h3>融资缺口</h3>
+  <div class="formula">
+    <div class="f">融资缺口 ＝ 经营现金流 － 资本支出 － 营运资本增加 － 股利与利息支付</div>
+    <p class="note">课堂例：格力 2015 年缺口为负 430 亿元（不缺钱），2016—2018 年略有缺口；2015 年借款 100 亿元、2016 年 110 亿元。</p>
+  </div>
+
+  <h3>资金链闭环（全课总图）</h3>
+  <div class="formula">
+    <div class="f">资本 → 资产 → 收入 → 利润 → 现金 → 资本</div>
+    <p class="note">利润变现金是“惊险的一跳”。杠杆放大示例：1 元资本借 1 元变 2 元资产，周转 10 次可创 10 元收入。</p>
+  </div>
+</section>
+
+<!-- ================= 3 计算题详解 ================= -->
+<section id="s3">
+  <h2><span class="no">三</span>计算题详解</h2>
+  <p class="lede">第 1、2、4 题全部使用小组报告与听记中的真实数据；第 3 题的留存收益率报告中未见，已明确标注为假设数据，仅练方法。</p>
+
+  <div class="prob">
+    <h3>第 1 题 · 杜邦三因子验证：比亚迪与长安 2025 年 ROE 怎么来的 <span class="tag tag-real">真实数据</span></h3>
+    <p><strong>题目：</strong>已知 2025 年比亚迪归母净利率 4.06%、总资产周转率 0.96 次、权益乘数 3.42；长安归母净利率 2.48%、总资产周转率 0.80 次、权益乘数 2.48。验证两家公司的乘积 ROE，并验证权益乘数与资产负债率的关系（比亚迪资产负债率 70.74%，长安 59.61%）。</p>
+    <div class="step"><b>思路：</b>ROE＝归母净利率 × 总资产周转率 × 权益乘数；权益乘数＝1 ÷（1－资产负债率）。</div>
+    <div class="step"><b>代入：</b></div>
+    <div class="calc">比亚迪：4.06% × 0.96 × 3.42 ＝ 13.33% ≈ 13.4%<br>长安：2.48% × 0.80 × 2.48 ＝ 4.92% ≈ 4.9%<br>比亚迪权益乘数：1 ÷（1－70.74%）＝ 1 ÷ 0.2926 ＝ 3.42 ✓<br>长安权益乘数：1 ÷（1－59.61%）＝ 1 ÷ 0.4039 ＝ 2.48 ✓</div>
+    <div class="answer"><b>结果：</b>乘积 ROE 与报告一致——比亚迪 13.4%、长安 4.9%；两家 ROE 差距 13.4 ÷ 4.9 ≈ 2.73 倍。分解看：净利率贡献 1.63 倍、周转贡献 1.21 倍、杠杆贡献 1.38 倍，1.63 × 1.21 × 1.38 ≈ 2.73，净利率贡献最大。</div>
+    <p class="pitfall"><b>易错点：</b>① 乘积 ROE（13.4%）≠ Wind 加权 ROE（比亚迪 15.12%、长安 5.30%），两者口径不同——乘积 ROE 用期末归母权益口径，加权 ROE 用加权平均口径，报告注明差异为 0.3—3.1 个百分点；② 净利率要用归母口径 4.06%，不是销售净利率 4.20%。</p>
+  </div>
+
+  <div class="prob">
+    <h3>第 2 题 · WACC 计算：海信订单融资案例 <span class="tag tag-real">真实数据</span></h3>
+    <p><strong>题目：</strong>某公司资本 2.34 亿元，其中股权 2.14 亿元（占 91.45%）、负债占 8.55%；债务成本 6.6%，股权成本 13.5%。求该公司 WACC。再算一笔：为满足新增订单需资金约 6,000 万元，方案为银行贷款 2,000 万元（年利率 8.92%）＋股东融资 4,000 万元（股权成本按 13.5% 计），求这笔新增融资的边际 WACC，并判断引入债务是否拉低了综合成本。</p>
+    <div class="step"><b>思路：</b>WACC＝权益占比 × 股权成本 ＋ 负债占比 × 债务成本。边际 WACC 按新增融资内部的债股比例加权。</div>
+    <div class="step"><b>代入：</b></div>
+    <div class="calc">原 WACC ＝ 91.45% × 13.5% ＋ 8.55% × 6.6% ＝ 12.35% ＋ 0.56% ＝ 12.91%<br>边际 WACC ＝（2,000 ÷ 6,000）× 8.92% ＋（4,000 ÷ 6,000）× 13.5%<br>　　　　　＝ 33.33% × 8.92% ＋ 66.67% × 13.5% ＝ 2.97% ＋ 9.00% ＝ 11.97%</div>
+    <div class="answer"><b>结果：</b>原 WACC 约 12.91%，新增融资的边际 WACC 约 11.97%，低于原 WACC——引入低成本债务拉低了综合资本成本，与“负债初期拉低 WACC”的倒 U 型左半段一致。这也是报告结论采用混合方案（贷款＋股东融资）而不用纯股权或订单融资的原因之一：既控股权稀释，也避免客户信息泄露与银行监控。</div>
+    <p class="pitfall"><b>易错点：</b>① 权重是资本结构占比，不是金额本身；② 本题债务成本按税前计，听记未给税率，未考虑利息税盾，考虑税盾后实际 WACC 更低；③ WACC 下降不代表可以无限制加杠杆——过拐点后破产与代理成本上升，WACC 会回升。</p>
+  </div>
+
+  <div class="prob">
+    <h3>第 3 题 · 可持续增长率：比亚迪 2025 年的增长靠内生资金够吗 <span class="tag tag-assume">留存率 70% 为假设数据，仅练方法</span></h3>
+    <p><strong>题目：</strong>比亚迪 2025 年加权 ROE 为 15.12%，当年营收增速 ＋3.5%、销量增速 ＋7.7%。假设留存收益率为 70%（报告中未见两家分红数据，此数仅为练方法假设），求可持续增长率，并判断当年增速是否在内生能力之内；再反推：若目标增速为 20%，需要多高的留存率？</p>
+    <div class="step"><b>思路：</b>可持续增长率＝ROE × 留存收益率（假设经营效率、财务政策、股利政策不变，不增发新股）。反推留存率＝目标增速 ÷ ROE。</div>
+    <div class="step"><b>代入：</b></div>
+    <div class="calc">可持续增长率 ＝ 15.12% × 70% ＝ 10.58%<br>目标 20% 所需留存率 ＝ 20% ÷ 15.12% ＝ 132% ＞ 100%</div>
+    <div class="answer"><b>结果：</b>假设留存率 70% 时，可持续增长率约 10.58%，高于当年营收增速 3.5% 与销量增速 7.7%，内生资金可以覆盖当年的增长。若目标增速 20%，所需留存率 132%，超过 100% 不可能实现，说明要达到 20% 增速必须外部融资或提高 ROE。课堂原话：增速远超可持续增长率的企业，先问钱从哪里来。</div>
+    <p class="pitfall"><b>易错点：</b>① 可持续增长率 ≠ 实际增长率，它是“不耗尽财力下的最大增速”；② 留存率＝1－股利支付率，没有分红数据时不能直接套用报告数字，本题的 70% 是假设；③ 实际中比亚迪 2025 年有息负债 458.83 亿 → 1,295.37 亿元，增长更多靠负债扩张支撑，用可持续增长框架讨论时要区分内生与外源。</p>
+  </div>
+
+  <div class="prob">
+    <h3>第 4 题 · 存货周转率：长安的存货转得比以前慢了多少 <span class="tag tag-real">真实数据</span></h3>
+    <p><strong>题目：</strong>长安存货周转天数由 24.0 天升至 52.2 天，比亚迪 2025 年存货周转天数为 70.2 天。求两家公司对应的存货周转率（次/年），并对照行业基准（整车存货周转率中枢约 4—6 次/年）评价。</p>
+    <div class="step"><b>思路：</b>存货周转率（次/年）＝365 ÷ 存货周转天数。</div>
+    <div class="step"><b>代入：</b></div>
+    <div class="calc">长安前期：365 ÷ 24.0 ＝ 15.21 次/年<br>长安 2025：365 ÷ 52.2 ＝ 6.99 次/年，降幅（15.21－6.99）÷ 15.21 ≈ 54%<br>比亚迪 2025：365 ÷ 70.2 ＝ 5.20 次/年</div>
+    <div class="answer"><b>结果：</b>长安存货周转率一年内从 15.21 次降至 6.99 次，降幅约 54%，仍高于行业中枢上限 6 次，但恶化幅度大，是“资产转不动、占用资金”的典型；比亚迪 5.20 次/年，处于 4—6 次的中枢区间内。报告建议长安把存货周转天数压回 35 天以内，可释放约 70 亿元资金占用。</div>
+    <p class="pitfall"><b>易错点：</b>① 天数与次数互为倒数关系，不要直接比较天数大小下结论；② 2025 年起执行《企业会计准则解释第 18 号》，纵向趋势存在约 2 个百分点断层，跨年比较需谨慎；③ 周转率只看速度不看质量，要结合成新率（长安 50.54% → 46.27%）一起看资产老化问题。</p>
+  </div>
+</section>
+
+<!-- ================= 4 案例分析 ================= -->
+<section id="s4">
+  <h2><span class="no">四</span>案例分析</h2>
+  <p class="lede">全部结论与数字来自小组报告《比亚迪 vs 长安汽车财务分析报告》（FY2021—FY2025，Wind / 年报口径）。报告中未见两家公司的 Z-score 测算与分红数据，本节不编造这两项。</p>
+
+  <h3>案例一 · 商业模式与财务特征对照：为什么毛利率只差 1.14 倍，扣非净利却差 10.54 倍</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>2025 年指标</th><th class="num">比亚迪</th><th class="num">长安汽车</th><th class="num">倍数</th></tr>
+      <tr><td>营业总收入（亿元）</td><td class="num">8,039.65</td><td class="num">1,640.00</td><td class="num">4.90x</td></tr>
+      <tr><td>归母净利润（亿元）</td><td class="num">326.19</td><td class="num">40.75</td><td class="num">8.00x</td></tr>
+      <tr><td>扣非归母净利润（亿元）</td><td class="num">294.46</td><td class="num">27.95</td><td class="num">10.54x</td></tr>
+      <tr><td>销售毛利率</td><td class="num">17.74%</td><td class="num">15.54%</td><td class="num">1.14x</td></tr>
+      <tr><td>销售净利率</td><td class="num">4.20%</td><td class="num">1.93%</td><td class="num">2.18x</td></tr>
+      <tr><td>加权 ROE</td><td class="num">15.12%</td><td class="num">5.30%</td><td class="num">2.85x</td></tr>
+      <tr><td>单车毛利（万元）</td><td class="num">3.100</td><td class="num">0.875</td><td class="num">3.54x</td></tr>
+      <tr><td>研发费用（亿元）</td><td class="num">579.78</td><td class="num">71.58</td><td class="num">8.10x</td></tr>
+      <tr><td>集团销量（万辆）</td><td class="num">460.24</td><td class="num">291.30</td><td class="num">1.58x</td></tr>
+    </table>
+  </div>
+  <ul>
+    <li><strong>差距逐级放大：</strong>毛利率只差 1.14 倍，排在最后；扣非净利润差 10.54 倍，排在最前——从 1.14 倍走到 10.54 倍，中间经过费用结构、业务结构与会计口径三层放大。这正是杜邦链条的含义：净利率差距才是 ROE 差距（2.85 倍）的主要来源。</li>
+    <li><strong>商业模式是根源：</strong>比亚迪垂直整合（弗迪电池、弗迪动力、弗迪科技、弗迪视觉、弗迪精工、比亚迪半导体，刀片电池＋DM-i＋e 平台），自研自供大幅削弱供应商议价压力；长安外购电芯风险更高，且合资收益波动大（2023 年 30.50 亿元 → 2025 年 -2.97 亿元）。</li>
+    <li><strong>用商业模式五维度对照：</strong>创值——比亚迪规模与市占领先，长安品牌分化（2026 年一季度启源 -7.2%、深蓝 -30.4%、阿维塔 -48.2%）；创利——比亚迪量增利减（营收创新高、净利同比 -19.0%），长安利润依赖非经常性损益、研发资本化、少数股东分担三项支撑；创现——见案例二；风控——比亚迪看资本配置，长安看利润构成；成长——比亚迪海外约 105 万辆（+145%）、高端三品牌 +109%，长安 2026 年前三季度扣非 -7.01 亿元。</li>
+    <li><strong>研发强度：</strong>按报告数据计算，研发费用率比亚迪 579.78 ÷ 8,039.65 ≈ 7.21%，长安 71.58 ÷ 1,640.00 ≈ 4.36%；行业普遍 4%—7%，智能化赛道更高。比亚迪研发投入 634 亿元（+17%），累计超 2,400 亿元。</li>
+  </ul>
+
+  <h3>案例二 · 资本结构与融资特点：比亚迪的高杠杆 vs 长安的低杠杆</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>2025 年指标</th><th class="num">比亚迪</th><th class="num">长安汽车</th></tr>
+      <tr><td>资产负债率</td><td class="num">70.74%</td><td class="num">59.61%</td></tr>
+      <tr><td>总负债（亿元）</td><td class="num">6,251.91</td><td class="num">1,209.76</td></tr>
+      <tr><td>经营性负债（亿元）</td><td class="num">2,874.19</td><td class="num">858.20</td></tr>
+      <tr><td>有息负债（亿元）</td><td class="num">1,295.37</td><td class="num">25.10</td></tr>
+      <tr><td>有息负债 / 总负债</td><td class="num">20.72%</td><td class="num">2.07%</td></tr>
+      <tr><td>有息负债 / 总资产</td><td class="num">14.70%</td><td class="num">1.24%</td></tr>
+      <tr><td>净现金（亿元）</td><td class="num">-436.96（2024 年 +622.79）</td><td class="num">500 以上（五年稳定）</td></tr>
+      <tr><td>资本开支（亿元）</td><td class="num">1,568（五年均值占营收 18.51%）</td><td class="num">—</td></tr>
+    </table>
+  </div>
+  <ul>
+    <li><strong>比亚迪的高杠杆主要是产业链信用杠杆：</strong>总负债 6,251.91 亿元中经营性负债 2,874.19 亿元，有息负债占比仅 20.72%——供应商与渠道的商业信用撑起了规模。但 2025 年是转折：有息负债一年 +183%（458.83 亿 → 1,295.37 亿元），长期借款 82.58 亿 → 607.06 亿元，净现金一年由 +622.79 亿元转为 -436.96 亿元——账期被政策压缩后，流动性缺口显性化为有息融资。</li>
+    <li><strong>用 MM 权衡理论看：</strong>负债初期税盾收益大于成本，价值上升；但资本开支五年均值占营收 18.51%、2025 年 1,568 亿元历史最高，叠加海外建厂（泰国、巴西、匈牙利、土耳其＋8 艘滚装船）与存货天数升至 70.2 天，破产成本与代理成本正在上升，债务可能已接近 WACC 倒 U 型的拐点。报告建议：资本开支 / 经营现金流从 2025 年 2.65 倍降至两年内 1.5 倍以下，两年内净现金转正，或有息负债 / 总资产降至 10% 以下（当前 14.70%）。</li>
+    <li><strong>长安是低金融杠杆叠加高票据结算：</strong>有息负债仅 25.10 亿元、有息负债 / 总资产仅 1.24%，净现金五年稳定在 500 亿元以上，融资端压力小；问题在利润端——2026 年前三季度归母净利润 0.59 亿元、扣非 -7.01 亿元，约 7.6 亿元差额由非经常性损益补足，利润成色是最大疑点，修复前提是提高利润透明度。</li>
+    <li><strong>共同风险：</strong>价格战持续、出海壁垒（欧盟关税与本地化）、智能化投入回收不确定——两家公司都无法回避的外部压力。结论：风险性质不同，修复路径不同——比亚迪看资本配置，长安看利润构成。</li>
+  </ul>
+  <div class="callout info"><b>分析框架来源：</b>财务分析四维（盈利、稳健、营运效率、成长性）与商业模式五维度（创值、创利、创现、风控、成长）是小组报告的评价框架；“利润不等于现金”“成长是风险”“资金链闭环”来自 09-26 课堂；MM 理论与 WACC 倒 U 型来自 11-08 课堂。</div>
+</section>
+
+<!-- ================= 5 模拟试题 ================= -->
+<section id="s5">
+  <h2><span class="no">五</span>模拟试题</h2>
+  <p class="lede"><strong>模拟练习，非真题。</strong>题干与答案均出自听记总结的十大必看点。点开每道题查看答案与一句话解析。</p>
+
+  <details>
+    <summary>1. 六大财务思维不包括以下哪一项？（　）A. 产权　B. 效率　C. 规模经济　D. 闭环</summary>
+    <div class="ans"><b>答案：C。</b><span class="why">六大财务思维是产权、效率、价值、底线、控制、闭环，没有“规模经济”。</span></div>
+  </details>
+
+  <details>
+    <summary>2. 杜邦五因子中，衡量企业用自有资本撬动总资产能力的因子是（　）A. 资产周转率　B. 权益乘数　C. EBIT利润率　D. 税负</summary>
+    <div class="ans"><b>答案：B。</b><span class="why">权益乘数＝总资产 ÷ 股东权益，也可由资产负债率换算：1 ÷（1－资产负债率）。</span></div>
+  </details>
+
+  <details>
+    <summary>3. EVA 大于零的条件是（　）A. 净利润大于零　B. ROIC＞WACC　C. ROE 大于零　D. 营业收入增长</summary>
+    <div class="ans"><b>答案：B。</b><span class="why">EVA＝（ROIC－WACC）× 投入资本；会计利润为正不等于创造价值，扣掉全部资本的机会成本后有剩余才是真创造。</span></div>
+  </details>
+
+  <details>
+    <summary>4. 可持续增长率的公式是（　）A. ROE × 留存收益率　B. ROE × 股利支付率　C. 净利润 ÷ 总资产　D. 营收增长率</summary>
+    <div class="ans"><b>答案：A。</b><span class="why">适用假设：经营效率、财务政策、股利政策不变，不增发新股；课堂例：ROE 20% 时理论上可增长约 20%。</span></div>
+  </details>
+
+  <details>
+    <summary>5. 现金周期等于（　）A. 存货天数＋应收天数　B. 经营周期－应付天数　C. 存货天数－应付天数　D. 应收天数－应付天数</summary>
+    <div class="ans"><b>答案：B。</b><span class="why">经营周期＝存货天数＋应收天数，现金周期＝经营周期－应付天数；WCR＝应收账款＋存货－应付账款。</span></div>
+  </details>
+
+  <details>
+    <summary>6. 有税 MM 理论下，企业价值的表达式是（　）A. V<sub>L</sub>＝V<sub>U</sub>－T<sub>c</sub>·D　B. V<sub>L</sub>＝V<sub>U</sub>＋T<sub>c</sub>·D　C. V<sub>L</sub>＝V<sub>U</sub>×（1－T<sub>c</sub>）　D. 与负债无关</summary>
+    <div class="ans"><b>答案：B。</b><span class="why">利息税前扣除形成税盾，有负债企业价值＝无负债企业价值＋税率 × 负债；修正 MM 再用权衡理论考虑破产与代理成本。</span></div>
+  </details>
+
+  <details>
+    <summary>7. 按听记模拟，WACC 最小、价值最大的债务比区间大约是（　）A. 零负债　B. 40%—60%　C. 80%—90%　D. 100%</summary>
+    <div class="ans"><b>答案：B。</b><span class="why">听记模拟：全权益时 WACC 13%，引入债务后先降至 11.44%、11.85%，再升至 12.46%、13.2%；债务比约 40%—60%（“四六比”）时 WACC 最小。</span></div>
+  </details>
+
+  <details>
+    <summary>8. 按听记标准，Altman Z-score 小于 1.2 意味着（　）A. 违约可能性极小　B. 易违约　C. 财务安全　D. 无法判断</summary>
+    <div class="ans"><b>答案：B。</b><span class="why">Z＜1.2 易违约，Z＞2.9 违约可能性极小，中间为灰色地带；五个变量为营运资本、留存收益、EBIT、股东权益市值、销售额分别除以总资产或总负债。</span></div>
+  </details>
+
+  <details>
+    <summary>9. 某企业销售额增长 10%，EBIT 增长 40%，其经营杠杆系数约为（　）A. 0.25　B. 1　C. 4　D. 40</summary>
+    <div class="ans"><b>答案：C。</b><span class="why">经营杠杆系数＝EBIT变动率 ÷ 销售额变动率＝40% ÷ 10%＝4；固定成本放大了销售波动对利润的影响。</span></div>
+  </details>
+
+  <details>
+    <summary>10. 代理理论认为，现金分红的主要作用是（　）A. 提高股价　B. 约束管理层自由现金流、减少代理成本　C. 合理避税　D. 增加财务杠杆</summary>
+    <div class="ans"><b>答案：B。</b><span class="why">代理理论是股利理论中应用最广的一种；股利决策框架：能付多少看现金，付少了看代理问题，付多了看投资机会。</span></div>
+  </details>
+
+  <h3>简答题</h3>
+  <div class="qa">
+    <h4>简答 1 · 解释“利润不等于现金”，并结合比亚迪 2025 年的情况说明“惊险的一跳”。</h4>
+    <p><strong>答题要点：</strong>① 利润可能是应收账款这种纸面富贵，现金才是真金白银；企业倒闭多因没现金付工资与刚性支出，而非没利润。② 比亚迪 2025 年归母净利润 326.19 亿元、营收 8,039.65 亿元双创历史新高，但净现金一年由 +622.79 亿元转为 -436.96 亿元，有息负债由 458.83 亿元升至 1,295.37 亿元——利润与现金背离，正是“利润变现金是惊险的一跳”的活案例。③ 高增长靠负债扩张与资金占用支撑：资本开支 1,568 亿元、存货天数升至 70.2 天，现金被资产与周转占用，利润没有同步变成现金。</p>
+  </div>
+  <div class="qa">
+    <h4>简答 2 · 用 MM 有税理论与权衡理论，结合比亚迪有息负债由 458.83 亿元升至 1,295.37 亿元，分析其负债扩张的收益与风险，并说明报告建议的修复路径。</h4>
+    <p><strong>答题要点：</strong>① 收益面：有税 MM 下 V<sub>L</sub>＝V<sub>U</sub>＋T<sub>c</sub>·D，利息税前扣除形成税盾；负债初期低成本债务拉低 WACC、提升价值。② 风险面：权衡理论指出税盾收益要与破产成本、代理成本比较，过了平衡点负债越多价值越低；比亚迪资本开支五年均值占营收 18.51%、2025 年 1,568 亿元历史最高，叠加海外建厂与存货天数 70.2 天，成本端正在上升，债务可能已接近 WACC 倒 U 型的拐点。③ 修复路径（报告建议）：资本开支 / 经营现金流从 2025 年 2.65 倍降至两年内 1.5 倍以下；两年内净现金转正，或有息负债 / 总资产从 14.70% 降至 10% 以下；应付票据纳入统一账期管理，修复产业链信用。</p>
+  </div>
+</section>
+
+<!-- ================= 6 考前速记 ================= -->
+<section id="s6">
+  <h2><span class="no">六</span>考前速记</h2>
+  <p class="lede">一页看完，考前最后过一遍。每一句话都对应前面章节的考点。</p>
+  <ol class="cheat">
+    <li><b>六大财务思维：</b>产权、效率、价值、底线、控制、闭环——产权核心是“有产才有权”。</li>
+    <li><b>资金链闭环：</b>资本 → 资产 → 收入 → 利润 → 现金 → 资本；利润变现金是“惊险的一跳”，现金才是真金白银。</li>
+    <li><b>杜邦：</b>ROE＝税负 × 利息负担 × EBIT利润率 × 资产周转率 × 权益乘数；拆开看高 ROE 靠经营、周转还是杠杆。</li>
+    <li><b>EVA：</b>（ROIC－WACC）× 投入资本；ROIC＞WACC 才创造价值，会计利润为正不等于创造价值。</li>
+    <li><b>可持续增长率：</b>＝ROE × 留存收益率；增速远超它，先问钱从哪里来。</li>
+    <li><b>杠杆三兄弟：</b>经营杠杆看固定成本，财务杠杆看固定利息，总杠杆＝两者相乘；固定成本高的企业借债更谨慎。</li>
+    <li><b>现金周期：</b>＝存货天数＋应收天数－应付天数；WCR＝应收＋存货－应付；钱进来越快越大越好，流出去越慢越少越好。</li>
+    <li><b>MM 理论：</b>无税无关论、有税 V<sub>L</sub>＝V<sub>U</sub>＋T<sub>c</sub>·D、权衡理论；WACC 倒 U 型，债务比约 40%—60% 时最小；只有资产收益率＞债务成本才加杠杆。</li>
+    <li><b>Z-score：</b>5 个变量（营运资本、留存收益、EBIT、股东权益市值、销售额）；＜1.2 易违约，＞2.9 违约可能性极小。</li>
+    <li><b>股利政策：</b>五种——剩余股利、稳定增长股利、固定股利支付率、低正常股利加额外股利、股票回购；代理理论应用最广——分红约束管理层自由现金流；能付多少看现金，付少了看代理问题，付多了看投资机会。</li>
+  </ol>
+  <div class="callout info"><b>最后提醒：</b>考试形式与题型以老师通知为准。比亚迪与长安的分红数据、两家公司的 Z-score，报告与听记中未见，本页没有编造，考场上遇到也不要凭印象编数字。</div>
+</section>
+
+</div><!-- /.wrap -->
+
+<footer>
+  <b>哆啦A胡制作</b><br>
+  内容来源：浙大MBA《公司财务》（陈俊）8 份课堂听记 ＋ 小组报告《比亚迪 vs 长安汽车财务分析报告》（FY2021—FY2025，Wind / 年报口径）<br>
+  模拟试题为练习题，非真题；无法确认的内容已注明“以老师课堂口径为准”，请勿凭印象编造数字。
+</footer>
+
+</body>
+</html>
